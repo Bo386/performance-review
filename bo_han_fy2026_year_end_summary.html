@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bo Han - FY2026 Impacts & Values</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+              900: '#312e81',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Custom Scrollbar for premium feel */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .dark ::-webkit-scrollbar-thumb {
+      background: #334155;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 4px;
+    }
+    .dark ::-webkit-scrollbar-thumb:hover {
+      background: #475569;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+    /* Seamless transitions and scoped rotation for nested accordion arrows */
+    details summary::-webkit-details-marker {
+      display: none;
+    }
+    details summary svg {
+      transition: transform 0.2s ease-in-out;
+    }
+    details[open] > summary svg {
+      transform: rotate(180deg);
+    }
+    /* Print specific optimization */
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background: white !important;
+        color: black !important;
+      }
+      details {
+        display: block !important;
+      }
+      details[open="false"] {
+        display: block !important;
+      }
+      details summary {
+        pointer-events: none;
+      }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100 font-sans transition-colors duration-300 min-h-screen relative overflow-x-hidden selection:bg-brand-500 selection:text-white">
+
+  <!-- Background Ambient Glows -->
+  <div class="absolute top-0 left-1/4 w-96 h-96 bg-indigo-500/10 dark:bg-indigo-500/5 rounded-full blur-3xl -z-10 pointer-events-none"></div>
+  <div class="absolute top-1/3 right-1/4 w-80 h-80 bg-purple-500/10 dark:bg-purple-500/5 rounded-full blur-3xl -z-10 pointer-events-none"></div>
+
+  <!-- Sticky Navigation Header -->
+  <header class="sticky top-0 z-50 backdrop-blur-md bg-white/70 dark:bg-slate-950/70 border-b border-slate-200 dark:border-slate-800/80 transition-all no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-600 to-indigo-400 flex items-center justify-center text-white font-bold text-lg shadow-lg shadow-brand-500/20">
+          BH
+        </div>
+        <div>
+          <span class="font-bold text-slate-900 dark:text-white tracking-wide">BO HAN</span>
+          <span class="text-xs block text-slate-500 dark:text-slate-400 font-medium">Senior Developer • FY2026 Summary</span>
+        </div>
+      </div>
+      
+      <!-- Toolbar Controls -->
+      <div class="flex items-center gap-3">
+        <button onclick="toggleAllDetails(true)" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition" title="Expand All Levels">
+          Expand All
+        </button>
+        <button onclick="toggleAllDetails(false)" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition" title="Collapse All Levels">
+          Collapse All
+        </button>
+        <div class="h-6 w-px bg-slate-200 dark:bg-slate-800 mx-1"></div>
+        <!-- Dark Mode Toggle -->
+        <button id="themeToggle" class="p-2 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition text-slate-600 dark:text-slate-300" aria-label="Toggle Theme">
+          <svg id="themeToggleSun" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m12.728 0l-.707-.707M6.343 6.364l-.707-.707M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+          <svg id="themeToggleMoon" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
+        </button>
+        <!-- Print Button -->
+        <button onclick="window.print()" class="p-2 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition text-slate-600 dark:text-slate-300" title="Print/Export PDF">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Profile Banner Section -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+    <section class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 sm:p-8 shadow-sm relative overflow-hidden">
+      <!-- Glow Decorator -->
+      <div class="absolute -right-10 -bottom-10 w-44 h-44 bg-gradient-to-tr from-brand-500/20 to-indigo-500/20 rounded-full blur-2xl"></div>
+      
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 relative z-10">
+        <div class="space-y-3">
+          <div class="inline-flex items-center gap-2 px-3 py-1 text-xs font-semibold rounded-full bg-brand-50 text-brand-600 dark:bg-brand-500/10 dark:text-brand-400">
+            <span class="w-1.5 h-1.5 rounded-full bg-brand-500 animate-pulse"></span>
+            FY2026 Year-End Performance Summary
+          </div>
+          <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+            Impacts and values — Bo Han
+          </h1>
+          <p class="text-slate-500 dark:text-slate-400 max-w-2xl text-sm sm:text-base leading-relaxed">
+            Senior Full-Stack Developer with expertise in designing highly scalable event processors, robust microservice architectures, and driving technical excellence across application boundaries.
+          </p>
+        </div>
+        <div class="flex flex-wrap md:flex-col items-start gap-3 text-sm text-slate-500 dark:text-slate-400 font-medium">
+          <div class="flex items-center gap-2">
+            <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+            Auckland, New Zealand
+          </div>
+          <div class="flex items-center gap-2">
+            <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+            Powerhouse Squad (Property Engineering)
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tag filter list -->
+    <section class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-5 shadow-sm no-print">
+      <div class="flex items-center gap-2 mb-3">
+        <svg class="w-4 h-4 text-brand-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 7h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+        <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Filter Achievements By Core Domain Tag</span>
+      </div>
+      <div class="flex flex-wrap gap-2" id="tagCloud">
+        <button onclick="filterByTag('all')" id="tagBtn-all" class="px-3 py-1 text-xs font-medium rounded-full bg-brand-600 text-white shadow-sm border border-brand-500 transition">
+          All Domains
+        </button>
+        <button onclick="filterByTag('Full-Stack Infrastructure')" id="tagBtn-Full-Stack-Infrastructure" class="px-3 py-1 text-xs font-medium rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
+          Full-Stack Infrastructure
+        </button>
+        <button onclick="filterByTag('End-to-End Data Pipelines')" id="tagBtn-End-to-End-Data-Pipelines" class="px-3 py-1 text-xs font-medium rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
+          End-to-End Pipelines
+        </button>
+        <button onclick="filterByTag('Advanced Data Modeling')" id="tagBtn-Advanced-Data-Modeling" class="px-3 py-1 text-xs font-medium rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
+          Advanced Data Modeling
+        </button>
+        <button onclick="filterByTag('Architectural Governance (SSOT)')" id="tagBtn-Architectural-Governance--SSOT-" class="px-3 py-1 text-xs font-medium rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
+          Architectural Governance
+        </button>
+        <button onclick="filterByTag('Rule Engine Re-architecture')" id="tagBtn-Rule-Engine-Re-architecture" class="px-3 py-1 text-xs font-medium rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
+          Rule Engine
+        </button>
+        <button onclick="filterByTag('Algorithmic Breakthroughs')" id="tagBtn-Algorithmic-Breakthroughs" class="px-3 py-1 text-xs font-medium rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
+          Algorithmic Breakthroughs
+        </button>
+        <button onclick="filterByTag('High-Throughput Scaling')" id="tagBtn-High-Throughput-Scaling" class="px-3 py-1 text-xs font-medium rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
+          High-Throughput
+        </button>
+        <button onclick="filterByTag('Production-Scale Load Testing')" id="tagBtn-Production-Scale-Load-Testing" class="px-3 py-1 text-xs font-medium rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
+          Scale Testing
+        </button>
+        <button onclick="filterByTag('Technical Evangelism')" id="tagBtn-Technical-Evangelism" class="px-3 py-1 text-xs font-medium rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
+          Technical Evangelism
+        </button>
+        <button onclick="filterByTag('Cutting-Edge Exploration')" id="tagBtn-Cutting-Edge-Exploration" class="px-3 py-1 text-xs font-medium rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
+          Cutting-Edge
+        </button>
+        <button onclick="filterByTag('Multi-Environment Consistency Governance')" id="tagBtn-Multi-Environment-Consistency-Governance" class="px-3 py-1 text-xs font-medium rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
+          Env Consistency
+        </button>
+        <button onclick="filterByTag('Disaster Recovery (DR)')" id="tagBtn-Disaster-Recovery--DR-" class="px-3 py-1 text-xs font-medium rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
+          Disaster Recovery (DR)
+        </button>
+        <button onclick="filterByTag('Agile Coaching')" id="tagBtn-Agile-Coaching" class="px-3 py-1 text-xs font-medium rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
+          Agile Coaching
+        </button>
+      </div>
+    </section>
+
+    <!-- Main Content: The Four Pillars of Impact -->
+    <section class="space-y-6">
+      <div class="flex items-center gap-3">
+        <h2 class="text-xl font-bold tracking-tight text-slate-900 dark:text-white">
+          The Four Pillars of Impact
+        </h2>
+        <div class="h-px flex-grow bg-slate-200 dark:bg-slate-800"></div>
+      </div>
+
+      <div class="grid grid-cols-1 gap-6" id="pillarsContainer">
+
+        <!-- Pillar 1 (Indigo Theme) -->
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden shadow-sm transition duration-300 pillar-card">
+          <details class="group/pillar">
+            <summary class="flex items-center justify-between p-6 cursor-pointer select-none border-b border-slate-100 dark:border-slate-800/60 hover:bg-slate-50/50 dark:hover:bg-slate-800/20">
+              <div class="flex items-start gap-4">
+                <div class="w-10 h-10 rounded-lg bg-indigo-500/10 dark:bg-indigo-500/20 text-indigo-500 flex items-center justify-center font-bold text-lg shrink-0">
+                  1
+                </div>
+                <div class="space-y-1.5">
+                  <h3 class="text-lg font-bold text-slate-950 dark:text-white group-hover/pillar:text-brand-500 transition">
+                    Architecture Design & Platform Engineering
+                  </h3>
+                  <!-- Core Tags clearly stated right here under the title -->
+                  <div class="flex flex-wrap items-center gap-1.5 text-[11px] font-medium text-slate-400">
+                    <span class="text-[10px] font-extrabold uppercase tracking-wider text-indigo-500 dark:text-indigo-400 mr-1">Core Tags:</span>
+                    <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Full-Stack Infrastructure</span>
+                    <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">End-to-End Data Pipelines</span>
+                    <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Advanced Data Modeling</span>
+                    <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Architectural Governance (SSOT)</span>
+                  </div>
+                </div>
+              </div>
+              <span class="p-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-400 dark:text-slate-500 group-hover/pillar:text-slate-600 dark:group-hover/pillar:text-slate-300 transition shrink-0">
+                <svg class="w-5 h-5 transition duration-300" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path></svg>
+              </span>
+            </summary>
+            
+            <div class="p-6 space-y-4">
+              <!-- Item 1.1 -->
+              <details class="group/item border border-slate-100 dark:border-slate-800/80 rounded-lg animate-fadeIn" data-tags="Full-Stack Infrastructure">
+                <summary class="flex flex-col sm:flex-row sm:items-center justify-between p-4 cursor-pointer select-none bg-slate-50/50 dark:bg-slate-800/10 hover:bg-slate-50 dark:hover:bg-slate-800/30 gap-2">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="font-bold text-base text-slate-900 dark:text-slate-100 flex items-center gap-2">
+                      <span class="w-1.5 h-1.5 rounded-full bg-indigo-500"></span>
+                      0-1 Platform Infrastructure Delivery
+                    </span>
+                  </div>
+                  <svg class="w-4 h-4 text-slate-400 dark:text-slate-500 transition duration-200 shrink-0 self-end sm:self-auto" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path></svg>
+                </summary>
+                <div class="p-5 border-t border-slate-100 dark:border-slate-800/80 text-base md:text-[17px] text-slate-700 dark:text-slate-300 leading-relaxed space-y-4">
+                  <p>Architected and engineered the Property Platform's foundational infrastructure completely from scratch, establishing a durable engineering template:</p>
+                  <ul class="list-disc pl-5 space-y-2 text-sm md:text-base">
+                    <li>Designed and spun up all Infrastructure-as-Code (IaC) resources and multi-service serverless architectures across complex GCP projects.</li>
+                    <li>Established a brand-new multi-project Mono-repo structure to completely decouple platform infrastructure from microservice application code.</li>
+                    <li>Unblocked autonomous, highly reliable squad development and continuous isolated delivery cycles.</li>
+                  </ul>
+                  <!-- Explicit Sub-Item Core Tag Label with theme design -->
+                  <div class="pl-3 border-l-2 border-indigo-500 py-0.5 mt-4 no-print bg-slate-50/50 dark:bg-slate-950/20 rounded-r">
+                    <p class="text-xs md:text-sm text-slate-600 dark:text-slate-400">
+                      <strong class="text-slate-900 dark:text-white font-bold">Core Tag:</strong> Full-Stack Infrastructure
+                    </p>
+                  </div>
+                </div>
+              </details>
+
+              <!-- Item 1.2 -->
+              <details class="group/item border border-slate-100 dark:border-slate-800/80 rounded-lg" data-tags="End-to-End Data Pipelines">
+                <summary class="flex flex-col sm:flex-row sm:items-center justify-between p-4 cursor-pointer select-none bg-slate-50/50 dark:bg-slate-800/10 hover:bg-slate-50 dark:hover:bg-slate-800/30 gap-2">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="font-bold text-base text-slate-900 dark:text-slate-100 flex items-center gap-2">
+                      <span class="w-1.5 h-1.5 rounded-full bg-indigo-500"></span>
+                      Dual-Stream Ingestion Architecture (Independent Design & Implementation)
+                    </span>
+                  </div>
+                  <svg class="w-4 h-4 text-slate-400 dark:text-slate-500 transition duration-200 shrink-0 self-end sm:self-auto" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path></svg>
+                </summary>
+                <div class="p-5 border-t border-slate-100 dark:border-slate-800/80 text-base md:text-[17px] text-slate-700 dark:text-slate-300 leading-relaxed space-y-4">
+                  <p>Successfully designed and fully executed a high-throughput, comprehensive property data collection and streaming ecosystem, establishing the definitive data foundation for the Property Entity:</p>
+                  <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-2">
+                    <div class="p-4 bg-slate-50 dark:bg-slate-950 rounded border border-slate-100 dark:border-slate-800">
+                      <h4 class="font-bold text-sm md:text-base text-slate-900 dark:text-slate-100 flex items-center gap-1.5 mb-1.5">
+                        <span class="w-1.5 h-3 rounded-full bg-brand-500"></span> Homes Pipeline
+                      </h4>
+                      <p class="text-xs md:text-sm text-slate-600 dark:text-slate-400">Independently designed and implemented the robust real-time data flow and subscriber architecture transferring primary property data streams from Homes to the central Property Platform.</p>
+                    </div>
+                    <div class="p-4 bg-slate-50 dark:bg-slate-950 rounded border border-slate-100 dark:border-slate-800">
+                      <h4 class="font-bold text-sm md:text-base text-slate-900 dark:text-slate-100 flex items-center gap-1.5 mb-1.5">
+                        <span class="w-1.5 h-3 rounded-full bg-purple-500"></span> TradeMe Pipeline
+                      </h4>
+                      <p class="text-xs md:text-sm text-slate-600 dark:text-slate-400">Independently designed and established the end-to-end event workflow streaming live TradeMe listing and auction data through Property Core directly into the central Property Platform.</p>
+                    </div>
+                  </div>
+                  <!-- Explicit Sub-Item Core Tag Label with theme design -->
+                  <div class="pl-3 border-l-2 border-indigo-500 py-0.5 mt-4 no-print bg-slate-50/50 dark:bg-slate-950/20 rounded-r">
+                    <p class="text-xs md:text-sm text-slate-600 dark:text-slate-400">
+                      <strong class="text-slate-900 dark:text-white font-bold">Core Tag:</strong> End-to-End Data Pipelines
+                    </p>
+                  </div>
+                </div>
+              </details>
+
+              <!-- Item 1.3 -->
+              <details class="group/item border border-slate-100 dark:border-slate-800/80 rounded-lg" data-tags="Advanced Data Modeling">
+                <summary class="flex flex-col sm:flex-row sm:items-center justify-between p-4 cursor-pointer select-none bg-slate-50/50 dark:bg-slate-800/10 hover:bg-slate-50 dark:hover:bg-slate-800/30 gap-2">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="font-bold text-base text-slate-900 dark:text-slate-100 flex items-center gap-2">
+                      <span class="w-1.5 h-1.5 rounded-full bg-indigo-500"></span>
+                      Forward-Looking "Golden Record" Data Modeling
+                    </span>
+                  </div>
+                  <svg class="w-4 h-4 text-slate-400 dark:text-slate-500 transition duration-200 shrink-0 self-end sm:self-auto" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path></svg>
+                </summary>
+                <div class="p-5 border-t border-slate-100 dark:border-slate-800/80 text-base md:text-[17px] text-slate-700 dark:text-slate-300 leading-relaxed space-y-4">
+                  <p>Championed the core <span class="font-bold dark:text-white">"Golden Record"</span> concept for the Property Entity data schema design:</p>
+                  <ul class="list-disc pl-5 space-y-2 text-sm md:text-base">
+                    <li>Utilized a flexible Firestore subcollection architecture to seamlessly abstract and hide schema evolution.</li>
+                    <li>Ensured complete preservation of historical, raw TradeMe listing and CoreLogic source data for auditability and future modeling.</li>
+                    <li>Co-authored the overarching <span class="italic font-semibold text-slate-850 dark:text-slate-200">Property Entity - Data Model Design Blueprint</span>, guiding the team's engineering choices.</li>
+                  </ul>
+                  <!-- Explicit Sub-Item Core Tag Label with theme design -->
+                  <div class="pl-3 border-l-2 border-indigo-500 py-0.5 mt-4 no-print bg-slate-50/50 dark:bg-slate-950/20 rounded-r">
+                    <p class="text-xs md:text-sm text-slate-600 dark:text-slate-400">
+                      <strong class="text-slate-900 dark:text-white font-bold">Core Tag:</strong> Advanced Data Modeling
+                    </p>
+                  </div>
+                </div>
+              </details>
+
+              <!-- Item 1.4 -->
+              <details class="group/item border border-slate-100 dark:border-slate-800/80 rounded-lg" data-tags="Architectural Governance (SSOT)">
+                <summary class="flex flex-col sm:flex-row sm:items-center justify-between p-4 cursor-pointer select-none bg-slate-50/50 dark:bg-slate-800/10 hover:bg-slate-50 dark:hover:bg-slate-800/30 gap-2">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="font-bold text-base text-slate-900 dark:text-slate-100 flex items-center gap-2">
+                      <span class="w-1.5 h-1.5 rounded-full bg-indigo-500"></span>
+                      Architectural Governance & Single Source of Truth (SSOT)
+                    </span>
+                  </div>
+                  <svg class="w-4 h-4 text-slate-400 dark:text-slate-500 transition duration-200 shrink-0 self-end sm:self-auto" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path></svg>
+                </summary>
+                <div class="p-5 border-t border-slate-100 dark:border-slate-800/80 text-base md:text-[17px] text-slate-700 dark:text-slate-300 leading-relaxed space-y-4">
+                  <p>Established a high standard of systematic clarity and maintainability for future developers:</p>
+                  <ul class="list-disc pl-5 space-y-2 text-sm md:text-base">
+                    <li>Formulated and strictly executed the platform’s IaC specifications to guarantee a self-explanatory, consistent, and traceable architecture.</li>
+                    <li>Created and maintained the canonical <span class="font-bold dark:text-white">High-Level Architecture Diagram</span>, serving as the official SSOT guiding all ongoing development and design planning.</li>
+                    <li>Launched a monthly Architectural Design Review mechanism to prevent technical debt and maintain long-term ecosystem cleanliness.</li>
+                  </ul>
+                  <!-- Explicit Sub-Item Core Tag Label with theme design -->
+                  <div class="pl-3 border-l-2 border-indigo-500 py-0.5 mt-4 no-print bg-slate-50/50 dark:bg-slate-950/20 rounded-r">
+                    <p class="text-xs md:text-sm text-slate-600 dark:text-slate-400">
+                      <strong class="text-slate-900 dark:text-white font-bold">Core Tag:</strong> Architectural Governance (SSOT)
+                    </p>
+                  </div>
+                </div>
+              </details>
+            </div>
+          </details>
+        </div>
+
+        <!-- Pillar 2 (Emerald Theme) -->
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden shadow-sm transition duration-300 pillar-card">
+          <details class="group/pillar">
+            <summary class="flex items-center justify-between p-6 cursor-pointer select-none border-b border-slate-100 dark:border-slate-800/60 hover:bg-slate-50/50 dark:hover:bg-slate-800/20">
+              <div class="flex items-start gap-4">
+                <div class="w-10 h-10 rounded-lg bg-emerald-500/10 dark:bg-emerald-500/20 text-emerald-500 flex items-center justify-center font-bold text-lg shrink-0">
+                  2
+                </div>
+                <div class="space-y-1.5">
+                  <h3 class="text-lg font-bold text-slate-950 dark:text-white group-hover/pillar:text-brand-500 transition">
+                    Technical Excellence & Performance Breakdowns
+                  </h3>
+                  <!-- Core Tags clearly stated right here under the title -->
+                  <div class="flex flex-wrap items-center gap-1.5 text-[11px] font-medium text-slate-400">
+                    <span class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-500 dark:text-emerald-400 mr-1">Core Tags:</span>
+                    <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Rule Engine Re-architecture</span>
+                    <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Algorithmic Breakthroughs</span>
+                    <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">High-Throughput Scaling</span>
+                    <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Production-Scale Load Testing</span>
+                  </div>
+                </div>
+              </div>
+              <span class="p-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-400 dark:text-slate-500 group-hover/pillar:text-slate-600 dark:group-hover/pillar:text-slate-300 transition shrink-0">
+                <svg class="w-5 h-5 transition duration-300" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path></svg>
+              </span>
+            </summary>
+            
+            <div class="p-6 space-y-4">
+              <!-- Item 2.1 -->
+              <details class="group/item border border-slate-100 dark:border-slate-800/80 rounded-lg" data-tags="Rule Engine Re-architecture">
+                <summary class="flex flex-col sm:flex-row sm:items-center justify-between p-4 cursor-pointer select-none bg-slate-50/50 dark:bg-slate-800/10 hover:bg-slate-50 dark:hover:bg-slate-800/30 gap-2">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="font-bold text-base text-slate-900 dark:text-slate-100 flex items-center gap-2">
+                      <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                      Architectural Pivot of the Rule Engine (100%+ Performance Boost)
+                    </span>
+                  </div>
+                  <svg class="w-4 h-4 text-slate-400 dark:text-slate-500 transition duration-200 shrink-0 self-end sm:self-auto" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path></svg>
+                </summary>
+                <div class="p-5 border-t border-slate-100 dark:border-slate-800/80 text-base md:text-[17px] text-slate-700 dark:text-slate-300 leading-relaxed space-y-4">
+                  <p>Independently implemented the core configurable Rule Engine to match custom survivorship rules. When integrating Elasticsearch and the Data Platform:</p>
+                  <ul class="list-disc pl-5 space-y-2 text-sm md:text-base">
+                    <li>Proactively identified a critical bottleneck with dynamic <span class="italic font-semibold">read-time assembly</span>, which would lead to high database load.</li>
+                    <li>Pioneered and executed a calculated architectural pivot to <span class="font-bold dark:text-white">write-time assembly</span>, materializing the unified Property-Entity directly as a search view.</li>
+                    <li>Boosted Search API performance by <span class="font-bold text-emerald-500">over 100%</span>, concurrently unblocking passive client API consumption and real-time downstream sync.</li>
+                  </ul>
+                  <!-- Explicit Sub-Item Core Tag Label with theme design -->
+                  <div class="pl-3 border-l-2 border-emerald-500 py-0.5 mt-4 no-print bg-slate-50/50 dark:bg-slate-950/20 rounded-r">
+                    <p class="text-xs md:text-sm text-slate-600 dark:text-slate-400">
+                      <strong class="text-slate-900 dark:text-white font-bold">Core Tag:</strong> Rule Engine Re-architecture
+                    </p>
+                  </div>
+                </div>
+              </details>
+
+              <!-- Item 2.2 -->
+              <details class="group/item border border-slate-100 dark:border-slate-800/80 rounded-lg" data-tags="High-Throughput Scaling">
+                <summary class="flex flex-col sm:flex-row sm:items-center justify-between p-4 cursor-pointer select-none bg-slate-50/50 dark:bg-slate-800/10 hover:bg-slate-50 dark:hover:bg-slate-800/30 gap-2">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="font-bold text-base text-slate-900 dark:text-slate-100 flex items-center gap-2">
+                      <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                      10x Event Processing Scalability
+                    </span>
+                  </div>
+                  <svg class="w-4 h-4 text-slate-400 dark:text-slate-500 transition duration-200 shrink-0 self-end sm:self-auto" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path></svg>
+                </summary>
+                <div class="p-5 border-t border-slate-100 dark:border-slate-800/80 text-base md:text-[17px] text-slate-700 dark:text-slate-300 leading-relaxed space-y-4">
+                  <p>Re-architected the New DVR core event processing system to address chronic processing backlogs:</p>
+                  <ul class="list-disc pl-5 space-y-2 text-sm md:text-base">
+                    <li>Replaced sequential pull-based mechanisms with a distributed <span class="font-bold dark:text-white">Distributor + Pub/Sub + Multi-worker</span> fan-out pattern.</li>
+                    <li>Slashed processing backlogs for heavy weekly batches, boosting total processing capacity by <span class="font-bold text-emerald-500">10x</span>.</li>
+                    <li>Maximized fail-safe robustness and message traceability by including structured metadata (`batch_date`, `execution_id`) across Pub/Sub streams.</li>
+                  </ul>
+                  <!-- Explicit Sub-Item Core Tag Label with theme design -->
+                  <div class="pl-3 border-l-2 border-emerald-500 py-0.5 mt-4 no-print bg-slate-50/50 dark:bg-slate-950/20 rounded-r">
+                    <p class="text-xs md:text-sm text-slate-600 dark:text-slate-400">
+                      <strong class="text-slate-900 dark:text-white font-bold">Core Tag:</strong> High-Throughput Scaling
+                    </p>
+                  </div>
+                </div>
+              </details>
+
+              <!-- Item 2.3 -->
+              <details class="group/item border border-slate-100 dark:border-slate-800/80 rounded-lg" data-tags="Algorithmic Breakthroughs">
+                <summary class="flex flex-col sm:flex-row sm:items-center justify-between p-4 cursor-pointer select-none bg-slate-50/50 dark:bg-slate-800/10 hover:bg-slate-50 dark:hover:bg-slate-800/30 gap-2">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="font-bold text-base text-slate-900 dark:text-slate-100 flex items-center gap-2">
+                      <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                      Core Algorithmic Breakthrough (Address Matching)
+                    </span>
+                  </div>
+                  <svg class="w-4 h-4 text-slate-400 dark:text-slate-500 transition duration-200 shrink-0 self-end sm:self-auto" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path></svg>
+                </summary>
+                <div class="p-5 border-t border-slate-100 dark:border-slate-800/80 text-base md:text-[17px] text-slate-700 dark:text-slate-300 leading-relaxed space-y-4">
+                  <p>Independently designed and built the listing-to-property address matching resolution pipeline:</p>
+                  <ul class="list-disc pl-5 space-y-2 text-sm md:text-base">
+                    <li>Introduced a cascaded, multi-tiered verification hierarchy (<span class="italic">Cotality → LINZ → GeoPlace NZ → Unmatched</span> fallback logic).</li>
+                    <li>Partnered with the Data Science team to optimize matching weight algorithms, increasing the automated match rate to <span class="font-bold text-indigo-500">80%</span> (with a target of 85%+).</li>
+                    <li>Built customized, real-time New Relic dashboards for instant system observability on matching scores and fallbacks.</li>
+                  </ul>
+                  <!-- Explicit Sub-Item Core Tag Label with theme design -->
+                  <div class="pl-3 border-l-2 border-emerald-500 py-0.5 mt-4 no-print bg-slate-50/50 dark:bg-slate-950/20 rounded-r">
+                    <p class="text-xs md:text-sm text-slate-600 dark:text-slate-400">
+                      <strong class="text-slate-900 dark:text-white font-bold">Core Tag:</strong> Algorithmic Breakthroughs
+                    </p>
+                  </div>
+                </div>
+              </details>
+
+              <!-- Item 2.4 -->
+              <details class="group/item border border-slate-100 dark:border-slate-800/80 rounded-lg" data-tags="Production-Scale Load Testing">
+                <summary class="flex flex-col sm:flex-row sm:items-center justify-between p-4 cursor-pointer select-none bg-slate-50/50 dark:bg-slate-800/10 hover:bg-slate-50 dark:hover:bg-slate-800/30 gap-2">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="font-bold text-base text-slate-900 dark:text-slate-100 flex items-center gap-2">
+                      <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                      Production-Scale Performance Testing & Technical Publications
+                    </span>
+                  </div>
+                  <svg class="w-4 h-4 text-slate-400 dark:text-slate-500 transition duration-200 shrink-0 self-end sm:self-auto" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path></svg>
+                </summary>
+                <div class="p-5 border-t border-slate-100 dark:border-slate-800/80 text-base md:text-[17px] text-slate-700 dark:text-slate-300 leading-relaxed space-y-4">
+                  <p>Ensured maximum platform resilience through comprehensive capacity validation and documentation:</p>
+                  <ul class="list-disc pl-5 space-y-2 text-sm md:text-base">
+                    <li>Formulated rigorous staging metrics and indicators, preparing a massive dataset of <span class="font-bold dark:text-white">1.96M raw records</span> to mimic production-scale scenarios and stress-test the Search API.</li>
+                    <li>Published foundational documentation: <span class="italic font-semibold text-indigo-400">#Architecture Design Document: Property Platform Rule Engine & Search Sync</span>.</li>
+                    <li>Authored the <span class="italic font-semibold text-indigo-400">Property Platform Production-Ready Standards</span>, formalizing explicit metrics for long-term scalability and platform maintainability.</li>
+                  </ul>
+                  <!-- Explicit Sub-Item Core Tag Label with theme design -->
+                  <div class="pl-3 border-l-2 border-emerald-500 py-0.5 mt-4 no-print bg-slate-50/50 dark:bg-slate-950/20 rounded-r">
+                    <p class="text-xs md:text-sm text-slate-600 dark:text-slate-400">
+                      <strong class="text-slate-900 dark:text-white font-bold">Core Tag:</strong> Production-Scale Load Testing
+                    </p>
+                  </div>
+                </div>
+              </details>
+            </div>
+          </details>
+        </div>
+
+        <!-- Pillar 3 (Cyan Theme) -->
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden shadow-sm transition duration-300 pillar-card">
+          <details class="group/pillar">
+            <summary class="flex items-center justify-between p-6 cursor-pointer select-none border-b border-slate-100 dark:border-slate-800/60 hover:bg-slate-50/50 dark:hover:bg-slate-800/20">
+              <div class="flex items-start gap-4">
+                <div class="w-10 h-10 rounded-lg bg-cyan-500/10 dark:bg-cyan-500/20 text-cyan-500 flex items-center justify-center font-bold text-lg shrink-0">
+                  3
+                </div>
+                <div class="space-y-1.5">
+                  <h3 class="text-lg font-bold text-slate-950 dark:text-white group-hover/pillar:text-brand-500 transition">
+                    Engineering Efficiency & AI-Driven Innovation
+                  </h3>
+                  <!-- Core Tags clearly stated right here under the title -->
+                  <div class="flex flex-wrap items-center gap-1.5 text-[11px] font-medium text-slate-400">
+                    <span class="text-[10px] font-extrabold uppercase tracking-wider text-cyan-500 dark:text-cyan-400 mr-1">Core Tags:</span>
+                    <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Technical Evangelism</span>
+                    <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Cutting-Edge Exploration</span>
+                    <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Tool Adoption</span>
+                    <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Platform Digital Brain</span>
+                  </div>
+                </div>
+              </div>
+              <span class="p-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-400 dark:text-slate-500 group-hover/pillar:text-slate-600 dark:group-hover/pillar:text-slate-300 transition shrink-0">
+                <svg class="w-5 h-5 transition duration-300" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path></svg>
+              </span>
+            </summary>
+            
+            <div class="p-6 space-y-4">
+              <!-- Item 3.1 -->
+              <details class="group/item border border-slate-100 dark:border-slate-800/80 rounded-lg" data-tags="Cutting-Edge Exploration">
+                <summary class="flex flex-col sm:flex-row sm:items-center justify-between p-4 cursor-pointer select-none bg-slate-50/50 dark:bg-slate-800/10 hover:bg-slate-50 dark:hover:bg-slate-800/30 gap-2">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="font-bold text-base text-slate-900 dark:text-slate-100 flex items-center gap-2">
+                      <span class="w-1.5 h-1.5 rounded-full bg-cyan-500"></span>
+                      Pioneering AI-Assisted Engineering
+                    </span>
+                  </div>
+                  <svg class="w-4 h-4 text-slate-400 dark:text-slate-500 transition duration-200 shrink-0 self-end sm:self-auto" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path></svg>
+                </summary>
+                <div class="p-5 border-t border-slate-100 dark:border-slate-800/80 text-base md:text-[17px] text-slate-700 dark:text-slate-300 leading-relaxed space-y-4">
+                  <p>Acted as the lead champion for integrating and evaluating next-generation AI tools (Cline, Claude Code, SDD, Speckit, Superpower):</p>
+                  <ul class="list-disc pl-5 space-y-2 text-sm md:text-base">
+                    <li>Leveraged <span class="font-bold dark:text-white">Spec-Driven Development (SDD)</span> methodology to bootstrap and build high-performance Search Service endpoints from 0 to 1.</li>
+                    <li>Independently delivered the Property Platform Admin Portal prototype in record time utilizing generative AI-assisted workflows.</li>
+                  </ul>
+                  <!-- Explicit Sub-Item Core Tag Label with theme design -->
+                  <div class="pl-3 border-l-2 border-cyan-500 py-0.5 mt-4 no-print bg-slate-50/50 dark:bg-slate-950/20 rounded-r">
+                    <p class="text-xs md:text-sm text-slate-600 dark:text-slate-400">
+                      <strong class="text-slate-900 dark:text-white font-bold">Core Tag:</strong> Cutting-Edge Exploration
+                    </p>
+                  </div>
+                </div>
+              </details>
+
+              <!-- Item 3.2 -->
+              <details class="group/item border border-slate-100 dark:border-slate-800/80 rounded-lg" data-tags="Cutting-Edge Exploration">
+                <summary class="flex flex-col sm:flex-row sm:items-center justify-between p-4 cursor-pointer select-none bg-slate-50/50 dark:bg-slate-800/10 hover:bg-slate-50 dark:hover:bg-slate-800/30 gap-2">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="font-bold text-base text-slate-900 dark:text-slate-100 flex items-center gap-2">
+                      <span class="w-1.5 h-1.5 rounded-full bg-cyan-500"></span>
+                      Creating the Platform "Digital Brain" (Gem)
+                    </span>
+                  </div>
+                  <svg class="w-4 h-4 text-slate-400 dark:text-slate-500 transition duration-200 shrink-0 self-end sm:self-auto" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path></svg>
+                </summary>
+                <div class="p-5 border-t border-slate-100 dark:border-slate-800/80 text-base md:text-[17px] text-slate-700 dark:text-slate-300 leading-relaxed space-y-4">
+                  <p>Designed and built the <span class="font-bold text-indigo-500">Property Platform Gem</span>, a custom knowledge engine:</p>
+                  <ul class="list-disc pl-5 space-y-2 text-sm md:text-base">
+                    <li>Aggregated and fully documented complex architectures, system dependencies, data models, coding standards, and business logic schemas.</li>
+                    <li>Created a specialized platform assistant that drastically lowers the cognitive load for team members and significantly accelerated the team’s feature velocity.</li>
+                  </ul>
+                  <!-- Explicit Sub-Item Core Tag Label with theme design -->
+                  <div class="pl-3 border-l-2 border-cyan-500 py-0.5 mt-4 no-print bg-slate-50/50 dark:bg-slate-950/20 rounded-r">
+                    <p class="text-xs md:text-sm text-slate-600 dark:text-slate-400">
+                      <strong class="text-slate-900 dark:text-white font-bold">Core Tag:</strong> Cutting-Edge Exploration (Platform Digital Brain)
+                    </p>
+                  </div>
+                </div>
+              </details>
+
+              <!-- Item 3.3 -->
+              <details class="group/item border border-slate-100 dark:border-slate-800/80 rounded-lg" data-tags="Technical Evangelism">
+                <summary class="flex flex-col sm:flex-row sm:items-center justify-between p-4 cursor-pointer select-none bg-slate-50/50 dark:bg-slate-800/10 hover:bg-slate-50 dark:hover:bg-slate-800/30 gap-2">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="font-bold text-base text-slate-900 dark:text-slate-100 flex items-center gap-2">
+                      <span class="w-1.5 h-1.5 rounded-full bg-cyan-500"></span>
+                      Knowledge Codification & Technical Evangelism
+                    </span>
+                  </div>
+                  <svg class="w-4 h-4 text-slate-400 dark:text-slate-500 transition duration-200 shrink-0 self-end sm:self-auto" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path></svg>
+                </summary>
+                <div class="p-5 border-t border-slate-100 dark:border-slate-800/80 text-base md:text-[17px] text-slate-700 dark:text-slate-300 leading-relaxed space-y-4">
+                  <p>Upskilled the broader engineering community by standardizing and showcasing advanced techniques:</p>
+                  <ul class="list-disc pl-5 space-y-2 text-sm md:text-base">
+                    <li>Codified AI-driven refactoring frameworks and SDD models into actionable team specifications.</li>
+                    <li>Hosted multiple interactive learning sessions to train developers on optimizing prompts and building specialized local AI helpers.</li>
+                    <li>Nurtured a new high-innovation engineering culture by establishing structured, recurring team "Learning Days".</li>
+                  </ul>
+                  <!-- Explicit Sub-Item Core Tag Label with theme design -->
+                  <div class="pl-3 border-l-2 border-cyan-500 py-0.5 mt-4 no-print bg-slate-50/50 dark:bg-slate-950/20 rounded-r">
+                    <p class="text-xs md:text-sm text-slate-600 dark:text-slate-400">
+                      <strong class="text-slate-900 dark:text-white font-bold">Core Tag:</strong> Technical Evangelism
+                    </p>
+                  </div>
+                </div>
+              </details>
+            </div>
+          </details>
+        </div>
+
+        <!-- Pillar 4 (Purple Theme) -->
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden shadow-sm transition duration-300 pillar-card">
+          <details class="group/pillar">
+            <summary class="flex items-center justify-between p-6 cursor-pointer select-none border-b border-slate-100 dark:border-slate-800/60 hover:bg-slate-50/50 dark:hover:bg-slate-800/20">
+              <div class="flex items-start gap-4">
+                <div class="w-10 h-10 rounded-lg bg-purple-500/10 dark:bg-purple-500/20 text-purple-500 flex items-center justify-center font-bold text-lg shrink-0">
+                  4
+                </div>
+                <div class="space-y-1.5">
+                  <h3 class="text-lg font-bold text-slate-950 dark:text-white group-hover/pillar:text-brand-500 transition">
+                    Risk Mitigation, Quality Assurance & Engineering Leadership
+                  </h3>
+                  <!-- Core Tags clearly stated right here under the title -->
+                  <div class="flex flex-wrap items-center gap-1.5 text-[11px] font-medium text-slate-400">
+                    <span class="text-[10px] font-extrabold uppercase tracking-wider text-purple-500 dark:text-purple-400 mr-1">Core Tags:</span>
+                    <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Multi-Environment Consistency Governance</span>
+                    <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Quality Gates</span>
+                    <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Disaster Recovery (DR)</span>
+                    <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Agile Coaching</span>
+                  </div>
+                </div>
+              </div>
+              <span class="p-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-400 dark:text-slate-500 group-hover/pillar:text-slate-600 dark:group-hover/pillar:text-slate-300 transition shrink-0">
+                <svg class="w-5 h-5 transition duration-300" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path></svg>
+              </span>
+            </summary>
+            
+            <div class="p-6 space-y-4">
+              <!-- Item 4.1 -->
+              <details class="group/item border border-slate-100 dark:border-slate-800/80 rounded-lg" data-tags="Multi-Environment Consistency Governance">
+                <summary class="flex flex-col sm:flex-row sm:items-center justify-between p-4 cursor-pointer select-none bg-slate-50/50 dark:bg-slate-800/10 hover:bg-slate-50 dark:hover:bg-slate-800/30 gap-2">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="font-bold text-base text-slate-900 dark:text-slate-100 flex items-center gap-2">
+                      <span class="w-1.5 h-1.5 rounded-full bg-purple-500"></span>
+                      Full-Lifecycle Environment Management & CUTE Integration
+                    </span>
+                  </div>
+                  <svg class="w-4 h-4 text-slate-400 dark:text-slate-500 transition duration-200 shrink-0 self-end sm:self-auto" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path></svg>
+                </summary>
+                <div class="p-5 border-t border-slate-100 dark:border-slate-800/80 text-base md:text-[17px] text-slate-700 dark:text-slate-300 leading-relaxed space-y-4">
+                  <p>Maintained high infrastructure reliability across all lifecycle environments (Test, Stage, Prod):</p>
+                  <ul class="list-disc pl-5 space-y-2 text-sm md:text-base">
+                    <li>Engineered custom workflows for robust bulk data import and address matching, guaranteeing cross-environment data consistency.</li>
+                    <li>Built the dedicated <span class="font-mono bg-slate-100 dark:bg-slate-800 px-1 py-0.5 rounded text-xs">property-platform-staging</span> CUTE environment, resolving a major bottleneck and unblocking the full integration pipeline (<span class="italic">TradeMe Monolith → Property Core → Property Platform</span>).</li>
+                  </ul>
+                  <!-- Explicit Sub-Item Core Tag Label with theme design -->
+                  <div class="pl-3 border-l-2 border-purple-500 py-0.5 mt-4 no-print bg-slate-50/50 dark:bg-slate-950/20 rounded-r">
+                    <p class="text-xs md:text-sm text-slate-600 dark:text-slate-400">
+                      <strong class="text-slate-900 dark:text-white font-bold">Core Tag:</strong> Multi-Environment Consistency Governance
+                    </p>
+                  </div>
+                </div>
+              </details>
+
+              <!-- Item 4.2 -->
+              <details class="group/item border border-slate-100 dark:border-slate-800/80 rounded-lg" data-tags="Multi-Environment Consistency Governance">
+                <summary class="flex flex-col sm:flex-row sm:items-center justify-between p-4 cursor-pointer select-none bg-slate-50/50 dark:bg-slate-800/10 hover:bg-slate-50 dark:hover:bg-slate-800/30 gap-2">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="font-bold text-base text-slate-900 dark:text-slate-100 flex items-center gap-2">
+                      <span class="w-1.5 h-1.5 rounded-full bg-purple-500"></span>
+                      Quality Gates & Automated Safe Deployments
+                    </span>
+                  </div>
+                  <svg class="w-4 h-4 text-slate-400 dark:text-slate-500 transition duration-200 shrink-0 self-end sm:self-auto" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path></svg>
+                </summary>
+                <div class="p-5 border-t border-slate-100 dark:border-slate-800/80 text-base md:text-[17px] text-slate-700 dark:text-slate-300 leading-relaxed space-y-4">
+                  <p>Mitigated human error and accelerated feedback loops:</p>
+                  <ul class="list-disc pl-5 space-y-2 text-sm md:text-base">
+                    <li>Developed a GitLab Pipeline Staging test automation POC to safeguard platform stability.</li>
+                    <li>Configured deployment safeguards where code commits automatically trigger extensive integration testing and generate detailed test reports before merging.</li>
+                  </ul>
+                  <!-- Explicit Sub-Item Core Tag Label with theme design -->
+                  <div class="pl-3 border-l-2 border-purple-500 py-0.5 mt-4 no-print bg-slate-50/50 dark:bg-slate-950/20 rounded-r">
+                    <p class="text-xs md:text-sm text-slate-600 dark:text-slate-400">
+                      <strong class="text-slate-900 dark:text-white font-bold">Core Tag:</strong> Multi-Environment Consistency Governance (Quality Gates)
+                    </p>
+                  </div>
+                </div>
+              </details>
+
+              <!-- Item 4.3 -->
+              <details class="group/item border border-slate-100 dark:border-slate-800/80 rounded-lg" data-tags="Disaster Recovery (DR)">
+                <summary class="flex flex-col sm:flex-row sm:items-center justify-between p-4 cursor-pointer select-none bg-slate-50/50 dark:bg-slate-800/10 hover:bg-slate-50 dark:hover:bg-slate-800/30 gap-2">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="font-bold text-base text-slate-900 dark:text-slate-100 flex items-center gap-2">
+                      <span class="w-1.5 h-1.5 rounded-full bg-purple-500"></span>
+                      Disaster Recovery (DR) & Strategic Launches
+                    </span>
+                  </div>
+                  <svg class="w-4 h-4 text-slate-400 dark:text-slate-500 transition duration-200 shrink-0 self-end sm:self-auto" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path></svg>
+                </summary>
+                <div class="p-5 border-t border-slate-100 dark:border-slate-800/80 text-base md:text-[17px] text-slate-700 dark:text-slate-300 leading-relaxed space-y-4">
+                  <p>Successfully protected business continuity and ensured clean migrations for core assets:</p>
+                  <ul class="list-disc pl-5 space-y-2 text-sm md:text-base">
+                    <li>Steered the high-quality launch of the platform's maiden milestone—<span class="font-bold dark:text-white">Cotality Integration</span>—by reviewing and optimizing file processing pipelines.</li>
+                    <li>Led the business continuity strategy for Homes, authoring complete disaster recovery runbooks, recovery flows, and High-Level DR architecture diagrams.</li>
+                    <li>Directly mapped advanced design principles (fault tolerance, high availability, database replication) from proven frameworks into the platform's core code.</li>
+                  </ul>
+                  <!-- Explicit Sub-Item Core Tag Label with theme design -->
+                  <div class="pl-3 border-l-2 border-purple-500 py-0.5 mt-4 no-print bg-slate-50/50 dark:bg-slate-950/20 rounded-r">
+                    <p class="text-xs md:text-sm text-slate-600 dark:text-slate-400">
+                      <strong class="text-slate-900 dark:text-white font-bold">Core Tag:</strong> Disaster Recovery (DR)
+                    </p>
+                  </div>
+                </div>
+              </details>
+
+              <!-- Item 4.4 -->
+              <details class="group/item border border-slate-100 dark:border-slate-800/80 rounded-lg" data-tags="Agile Coaching">
+                <summary class="flex flex-col sm:flex-row sm:items-center justify-between p-4 cursor-pointer select-none bg-slate-50/50 dark:bg-slate-800/10 hover:bg-slate-50 dark:hover:bg-slate-800/30 gap-2">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="font-bold text-base text-slate-900 dark:text-slate-100 flex items-center gap-2">
+                      <span class="w-1.5 h-1.5 rounded-full bg-purple-500"></span>
+                      Agile Coaching & Talent Acquisition
+                    </span>
+                  </div>
+                  <svg class="w-4 h-4 text-slate-400 dark:text-slate-500 transition duration-200 shrink-0 self-end sm:self-auto" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path></svg>
+                </summary>
+                <div class="p-5 border-t border-slate-100 dark:border-slate-800/80 text-base md:text-[17px] text-slate-700 dark:text-slate-300 leading-relaxed space-y-4">
+                  <p>Fostered squad health and supported strategic talent onboarding:</p>
+                  <ul class="list-disc pl-5 space-y-2 text-sm md:text-base">
+                    <li>Facilitated core Agile rituals (Standups, Sprint Planning, Reviews, and Retros) to maintain steady delivery velocity.</li>
+                    <li>Supported squad scaling by screening resumes, reviewing technical tests, and successfully interviewing and onboarding two new developers.</li>
+                    <li>Mentored new hires and cross-discipline engineers, distributing platform knowledge and eliminating single points of failure.</li>
+                  </ul>
+                  <!-- Explicit Sub-Item Core Tag Label with theme design -->
+                  <div class="pl-3 border-l-2 border-purple-500 py-0.5 mt-4 no-print bg-slate-50/50 dark:bg-slate-950/20 rounded-r">
+                    <p class="text-xs md:text-sm text-slate-600 dark:text-slate-400">
+                      <strong class="text-slate-900 dark:text-white font-bold">Core Tag:</strong> Agile Coaching
+                    </p>
+                  </div>
+                </div>
+              </details>
+            </div>
+          </details>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- Global Footer -->
+  <footer class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 border-t border-slate-200 dark:border-slate-800 mt-12 text-center text-xs text-slate-500 dark:text-slate-400 space-y-2">
+    <p>FY2026 Impacts and Values Summary Document • Created dynamically for interactive review</p>
+    <p>© 2026 Bo Han. All rights reserved. Confidential - Internal Use Only.</p>
+  </footer>
+
+  <!-- Theme and Filter scripts -->
+  <script>
+    // Initialize Theme
+    const savedTheme = localStorage.getItem('color-theme');
+    const useDark = savedTheme === 'dark' || (savedTheme === null); // Default to dark mode on first visit
+
+    if (useDark) {
+      document.documentElement.classList.add('dark');
+      document.getElementById('themeToggleSun').classList.remove('hidden');
+      document.getElementById('themeToggleMoon').classList.add('hidden');
+    } else {
+      document.documentElement.classList.remove('dark');
+      document.getElementById('themeToggleSun').classList.add('hidden');
+      document.getElementById('themeToggleMoon').classList.remove('hidden');
+    }
+
+    // Toggle Theme Handler
+    document.getElementById('themeToggle').addEventListener('click', function() {
+      document.getElementById('themeToggleSun').classList.toggle('hidden');
+      document.getElementById('themeToggleMoon').classList.toggle('hidden');
+
+      if (document.documentElement.classList.contains('dark')) {
+        document.documentElement.classList.remove('dark');
+        localStorage.setItem('color-theme', 'light');
+      } else {
+        document.documentElement.classList.add('dark');
+        localStorage.setItem('color-theme', 'dark');
+      }
+    });
+
+    // Expand / Collapse all accordion details
+    function toggleAllDetails(openState) {
+      const detailsElements = document.querySelectorAll('details');
+      detailsElements.forEach(detail => {
+        detail.open = openState;
+      });
+    }
+
+    // Interactive Tag Filtering Logic
+    function filterByTag(tagName) {
+      // Update Tag Buttons UI State
+      const buttons = document.querySelectorAll('#tagCloud button');
+      buttons.forEach(btn => {
+        btn.className = "px-3 py-1 text-xs font-medium rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition";
+      });
+
+      // Highlight Active Button
+      const formattedId = tagName.replace(/[^a-zA-Z0-9]/g, '-');
+      const activeBtn = document.getElementById(`tagBtn-${formattedId}`);
+      if (activeBtn) {
+        activeBtn.className = "px-3 py-1 text-xs font-medium rounded-full bg-brand-600 text-white shadow-sm border border-brand-500 transition";
+      }
+
+      // Filter Logic
+      const items = document.querySelectorAll('[data-tags]');
+      const pillarCards = document.querySelectorAll('.pillar-card');
+
+      if (tagName === 'all') {
+        // Show all but default to collapsed to respect the default state preference
+        items.forEach(item => {
+          item.classList.remove('hidden');
+          item.open = false; 
+        });
+        pillarCards.forEach(card => {
+          card.classList.remove('hidden');
+          const details = card.querySelector('details');
+          if (details) details.open = false;
+        });
+        return;
+      }
+
+      // Filter matching items
+      items.forEach(item => {
+        const itemTags = item.getAttribute('data-tags') || '';
+        if (itemTags.includes(tagName)) {
+          item.classList.remove('hidden');
+          item.open = true; // Auto-expand matching items so users can see matches instantly
+        } else {
+          item.classList.add('hidden');
+        }
+      });
+
+      // Filter Pillar Cards (hide parent if no child matches)
+      pillarCards.forEach(card => {
+        const matchingChildren = card.querySelectorAll('[data-tags]:not(.hidden)');
+        const details = card.querySelector('details');
+        
+        if (matchingChildren.length > 0) {
+          card.classList.remove('hidden');
+          if (details) details.open = true; // Auto-expand matching pillar
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+    }
+  </script>
+</body>
+</html>
